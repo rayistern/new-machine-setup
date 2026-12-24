@@ -15,8 +15,6 @@ README.md and docs/install-linux.md first. Work out from the environment whether
    `-Dev` and `-LinuxPrep` unless they say no.
    - If a winget ID fails (the WhatsApp Store ID is the least certain), look up the right one with
      `winget search` and fix setup.ps1.
-   - Then walk them through the sign-ins it prints: 1Password and its SSH agent, Brave Sync, Slack,
-     WhatsApp.
    **Sign-ins, in this order:**
    1. 1Password first: the desktop app, its Brave extension, the SSH agent and CLI integration
       (Settings > Developer).
