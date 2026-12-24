@@ -1,5 +1,7 @@
 # Putting Linux Mint on the new Windows machine
 
+Quickest way to fill these in: on the new machine run `windows/hardware-info.ps1` and paste its output to Claude.
+
 Fill in the blanks marked `FILL IN` once you know the hardware. The [questions](#questions-to-answer-first)
 at the end decide which path you take.
 
