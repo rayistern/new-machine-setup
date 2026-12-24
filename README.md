@@ -6,8 +6,31 @@ terminal and shell settings, the same desktop shortcuts. Every script can be run
 Sign-ins and browser data are **not** copied. They come back through Brave Sync, 1Password and each
 app's own login. No passwords, keys or tokens are in this repo or in the bundle the scripts make.
 
+## Quickest way: let Claude do it
+
+Copy this folder to the new machine (USB stick, or `git clone` if you put it in a private repo).
+Then open **Terminal** in it and run:
+
+```
+Set-ExecutionPolicy -Scope Process Bypass -Force
+.\windows\bootstrap.ps1
+```
+
+That installs Git and Claude Code and starts Claude, which follows [CLAUDE.md](CLAUDE.md):
+
+- checks the hardware and installs your apps;
+- walks you through the sign-ins;
+- prepares the machine for Linux.
+
+After Linux is installed, the same CLAUDE.md covers the Linux side. Claude asks before anything
+risky: partitions, BitLocker, the BIOS.
+
+The manual steps below are the same thing done by hand.
+
 | File | Run it on | What it does |
 |---|---|---|
+| `windows/bootstrap.ps1` | new machine, Windows | Installs Claude Code and hands over to it |
+| `windows/hardware-info.ps1` | new machine, Windows | Prints the specs the Linux guide needs |
 | `windows/setup.ps1` | new machine, Windows | Installs the apps with winget |
 | `windows/browser-keys.ahk` | new machine, Windows | The browser hotkeys (CapsLock = new tab, and so on) |
 | `linux/export-from-old.sh` | old laptop | Packs dotfiles and settings into a bundle, secrets removed |
