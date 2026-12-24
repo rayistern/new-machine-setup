@@ -8,11 +8,11 @@ app's own login. No passwords, keys or tokens are in this repo or in the bundle 
 
 ## Quickest way: let Claude do it
 
-On the new Windows machine, right-click Start > **Terminal** and paste this one line (no sign-in
-needed):
+On the new Windows machine, right-click Start > **Terminal** and paste this one line. It works in
+Command Prompt, PowerShell or the Win+R box, with no sign-in:
 
 ```
-irm https://raw.githubusercontent.com/rayistern/new-machine-setup/main/windows/get.ps1 | iex
+powershell -ExecutionPolicy Bypass -Command "irm https://raw.githubusercontent.com/rayistern/new-machine-setup/main/windows/get.ps1 | iex"
 ```
 
 It downloads this kit to your user folder and runs `windows/bootstrap.ps1`. You can also copy the

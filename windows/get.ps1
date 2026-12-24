@@ -1,5 +1,5 @@
 # get.ps1: download this kit (no sign-in needed) and start the bootstrap. One line in Terminal:
-#   irm https://raw.githubusercontent.com/rayistern/new-machine-setup/main/windows/get.ps1 | iex
+#   powershell -ExecutionPolicy Bypass -Command "irm https://raw.githubusercontent.com/rayistern/new-machine-setup/main/windows/get.ps1 | iex"
 $ErrorActionPreference = "Stop"
 $dest = Join-Path $env:USERPROFILE "new-machine-setup"
 $zip = Join-Path $env:TEMP "new-machine-setup.zip"
