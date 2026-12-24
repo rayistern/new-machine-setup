@@ -8,13 +8,15 @@ app's own login. No passwords, keys or tokens are in this repo or in the bundle 
 
 ## Quickest way: let Claude do it
 
-Copy this folder to the new machine (USB stick, or `git clone` if you put it in a private repo).
-Then open **Terminal** in it and run:
+On the new Windows machine, right-click Start > **Terminal** and paste this one line (no sign-in
+needed):
 
 ```
-Set-ExecutionPolicy -Scope Process Bypass -Force
-.\windows\bootstrap.ps1
+irm https://raw.githubusercontent.com/rayistern/new-machine-setup/main/windows/get.ps1 | iex
 ```
+
+It downloads this kit to your user folder and runs `windows/bootstrap.ps1`. You can also copy the
+folder over yourself and run `.\windows\bootstrap.ps1` from it.
 
 That installs Git and Claude Code and starts Claude, which follows [CLAUDE.md](CLAUDE.md):
 
