@@ -93,7 +93,7 @@ Write-Host @'
 
 Next, by hand (sign-ins are never copied):
   1. 1Password: sign in. Settings > Developer > turn on "Use the SSH agent" and
-     "Integrate with 1Password CLI". Create a vault named "Agent" holding only what Claude may use.
+     "Integrate with 1Password CLI".
      Test in a NEW terminal:   ssh -T git@github.com      and      ssh YOUR_USER@YOUR_DROPLET_HOST
   2. Tabby: Settings > Profiles > new SSH profile for YOUR_DROPLET_HOST.
      Settings > SSH > Agent type: "Automatic" (it finds the 1Password agent pipe).

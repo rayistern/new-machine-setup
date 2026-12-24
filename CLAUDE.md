@@ -21,11 +21,11 @@ README.md and docs/install-linux.md first. Work out from the environment whether
    2. Brave: Sync with a code from another device, then Google in Brave.
    3. Slack.
    4. WhatsApp (QR code from the phone).
-   5. GitHub, via `gh auth login` or a token from the Agent vault.
+   5. GitHub: do it yourself with a token from 1Password, or `gh auth login`.
    6. Claude Code.
 
-   Open each sign-in page or app for the owner and say exactly what to click. They type or approve;
-   you never handle their passwords.
+   Open each sign-in page or app for the owner and say exactly what to click (usually just
+   1Password's autofill). Do any that have a command-line route yourself.
 3. **Hotkeys.** Offer to install `windows/browser-keys.ahk` at login (shell:startup).
 4. **Linux prep.** Go through section 2 of docs/install-linux.md with them:
    - back up anything on the machine;
@@ -56,20 +56,24 @@ README.md and docs/install-linux.md first. Work out from the environment whether
 
 ## 1Password: how you may use it
 
-The 1Password CLI (`op`) is installed and connected to the desktop app. The owner approves each
-use with their fingerprint or system password.
+The 1Password CLI (`op`) is installed and connected to the desktop app. You may use **any vault**;
+the owner chose full access. 1Password still asks the owner to approve with their fingerprint or
+system password.
 
-- **Use only the vault named `Agent`.** It holds what the owner chose to give you: GitHub, their
-  server, developer API keys. Never list, search or read other vaults. If what you need is not in
-  Agent, ask the owner to add it.
+- **Fetch only the item the current step needs**, found by a specific search (`op item list
+  --categories Login | grep -i slack`, then `op item get <id> --fields username,password
+  --reveal` piped into the command that needs it). Don't browse or dump vaults. Never touch
+  banking, payment or recovery-code items unless the owner asks for that item.
 - **Pass secrets straight into commands; never put them in the conversation, a file or git:**
-  - `op read "op://Agent/<item>/<field>" | gh auth login --with-token`;
-  - `op run --env-file=.env.tpl -- <command>` with `op://` references in the template;
+  - `op read "op://<vault>/<item>/<field>" | gh auth login --with-token`;
+  - `op run --env-file=.env.tpl -- <command>`;
   - `op inject` for config templates.
 - **Never echo, print, log or paste a secret value, even partly.**
-- **SSH and git over SSH go through the 1Password SSH agent.** You do not need `op` for them.
-- Passwords for websites and apps such as Slack, Google and WhatsApp are not for you. The owner
-  signs in to those with 1Password autofill.
+- **SSH and git over SSH go through the 1Password SSH agent.**
+- **Logins inside apps and web pages** (Slack, Google in Brave, and so on) need typing into a
+  window, which you can't do from a terminal. For those, open the app or page and the owner clicks
+  1Password's autofill. That is one click each. Do everything that has a command-line route
+  yourself.
 
 ## Rules
 
