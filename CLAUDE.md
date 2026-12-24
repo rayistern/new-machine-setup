@@ -27,23 +27,48 @@ README.md and docs/install-linux.md first. Work out from the environment whether
    Open each sign-in page or app for the owner and say exactly what to click (usually just
    1Password's autofill). Do any that have a command-line route yourself.
 3. **Hotkeys.** Offer to install `windows/browser-keys.ahk` at login (shell:startup).
-4. **Linux prep.** Go through section 2 of docs/install-linux.md with them:
-   - back up anything on the machine;
-   - save the BitLocker recovery key somewhere off this machine, then suspend BitLocker;
-   - turn off Fast Startup;
-   - shrink the Windows partition for dual boot;
-   - make the Mint USB stick with Rufus.
+4. **Linux install: do it yourself with `windows/prepare-linux.ps1`** (Administrator terminal). The
+   default plan is dual boot: Windows keeps about 150 GB and Linux Mint Cinnamon gets the rest. The
+   old laptop gave Linux only 150 GB and was always out of space.
+   1. Run `-Status`. Fix storage mode first if it warns about RST/VMD (docs/install-linux.md,
+      section 3).
+   2. Run Windows Update and the maker's update tool until nothing is left; BIOS updates are easiest
+      from Windows.
+   3. `-FastStartupOff`.
+   4. BitLocker:
+      - have the owner save the recovery key in 1Password (account.microsoft.com/devices/recoverykey);
+      - with their yes, run `-BitLockerOff -Yes`;
+      - wait until `-Status` shows FullyDecrypted.
+   5. With their yes, run `-Shrink 150 -Yes`. If Windows can't shrink that far, try
+      `powercfg /h off`, then reboot and retry.
+   6. Run `-Download`. It verifies the SHA256 itself.
+   7. Have them plug in a USB stick of 8 GB or more and run `-ListUsb`.
+      - Read the stick's name and size back to them.
+      - With their yes, run `-WriteUsb <n> -Yes`.
+      - If it later won't boot, write it with Rufus (`setup.ps1 -LinuxPrep`).
+   8. Before rebooting, give them the installer cheat sheet below. Then run `-BootUsb`, which opens
+      Windows' "Use a device" menu, and tell them to pick the USB stick.
 
-   Default plan: dual boot, with Windows keeping about 150 GB and Linux Mint Cinnamon getting the
-   rest. The old laptop gave Linux only 150 GB and was always out of space.
-5. Tell them when to reboot into the USB stick and which key opens the boot menu on this model.
-   You stop when Windows shuts down. On Linux, Phase B starts in a new Claude session.
+   **Installer cheat sheet for the owner.** You can't drive the installer, which takes about 10
+   minutes of clicks:
+   - "Start Linux Mint". In the live desktop, check Wi-Fi, sound and the touchpad, then
+     double-click "Install Linux Mint".
+   - Language and keyboard: English (US). Tick "Install multimedia codecs".
+   - Installation type: **"Install Linux Mint alongside Windows Boot Manager"**. It uses the freed
+     space; check that it shows about the size you expect. If that option is missing, use "Something
+     else" as described in docs/install-linux.md section 4.
+   - Time zone, name, password. Pick a password they will remember; Linux asks for it for admin
+     tasks.
+   - When it finishes: "Restart Now", remove the stick, and choose Linux Mint in the boot menu.
+   - **First thing in Linux:** open Terminal and paste
+     `curl -fsSL https://raw.githubusercontent.com/rayistern/new-machine-setup/main/linux/get.sh | bash`.
+     That installs Claude Code and continues with Phase B.
 
 ## Phase B: on the new Linux install
 
-1. If Claude Code is not installed yet, the owner runs:
-   `curl -fsSL https://claude.ai/install.sh | bash`. Then they clone or copy this kit and start
-   `claude` in it.
+1. `linux/get.sh` installs git and Claude Code, clones this kit and starts you here. If the
+   owner copied the bundle from the old laptop, it is probably in ~/Downloads or on a USB stick;
+   ask.
 2. Run `linux/setup.sh --list`, then `--dry-run --dev`, then the real run.
    - Use `--bundle <path>` if the owner copied the bundle from the old laptop (made with
      `linux/export-from-old.sh`).

@@ -24,7 +24,21 @@ That installs Git and Claude Code and starts Claude, which follows [CLAUDE.md](C
 - walks you through the sign-ins;
 - prepares the machine for Linux.
 
-After Linux is installed, the same CLAUDE.md covers the Linux side. Claude asks before anything
+Claude also prepares the Linux install from Windows (`windows/prepare-linux.ps1`):
+- Fast Startup and BitLocker;
+- shrinking Windows;
+- downloading and checking Linux Mint;
+- writing the USB stick;
+- rebooting into it.
+
+You click through the installer, which takes about 10 minutes, with a cheat sheet Claude gives you.
+Then, in the new Linux, open Terminal and paste:
+
+```
+curl -fsSL https://raw.githubusercontent.com/rayistern/new-machine-setup/main/linux/get.sh | bash
+```
+
+Claude takes over again and sets up Linux (CLAUDE.md, Phase B). Claude asks before anything
 risky: partitions, BitLocker, the BIOS.
 
 The manual steps below are the same thing done by hand.
@@ -34,6 +48,8 @@ The manual steps below are the same thing done by hand.
 | `windows/bootstrap.ps1` | new machine, Windows | Installs Claude Code and hands over to it |
 | `windows/hardware-info.ps1` | new machine, Windows | Prints the specs the Linux guide needs |
 | `windows/setup.ps1` | new machine, Windows | Installs the apps with winget |
+| `windows/prepare-linux.ps1` | new machine, Windows | Fast Startup, BitLocker, shrink, ISO, USB stick, reboot |
+| `linux/get.sh` | new machine, fresh Linux | Installs Claude Code and hands over to it |
 | `windows/browser-keys.ahk` | new machine, Windows | The browser hotkeys (CapsLock = new tab, and so on) |
 | `linux/export-from-old.sh` | old laptop | Packs dotfiles and settings into a bundle, secrets removed |
 | `linux/setup.sh` | new machine, Linux | Installs the apps, restores the bundle, installs linux-desktop-tuner |
