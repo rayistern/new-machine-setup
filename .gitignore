@@ -1,0 +1,7 @@
+# Exported bundles hold personal config and must never be committed.
+new-machine-bundle/
+new-machine-bundle*.tar.gz
+bundle/
+*.tar.gz
+.env
+.env.*
