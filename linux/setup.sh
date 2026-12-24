@@ -93,7 +93,7 @@ step_onepassword() {    # official apt repo: https://support.1password.com/insta
               /usr/share/debsig/keyrings/AC2D62742012EA22/debsig.gpg dearmor
     apt_update
   fi
-  apt_install 1password
+  apt_install 1password 1password-cli   # the CLI (op) lets Claude fetch secrets with your approval
 }
 
 step_slack() {    # Slack's own apt repo (the one its .deb configures)

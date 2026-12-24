@@ -17,6 +17,17 @@ README.md and docs/install-linux.md first. Work out from the environment whether
      `winget search` and fix setup.ps1.
    - Then walk them through the sign-ins it prints: 1Password and its SSH agent, Brave Sync, Slack,
      WhatsApp.
+   **Sign-ins, in this order:**
+   1. 1Password first: the desktop app, its Brave extension, the SSH agent and CLI integration
+      (Settings > Developer).
+   2. Brave: Sync with a code from another device, then Google in Brave.
+   3. Slack.
+   4. WhatsApp (QR code from the phone).
+   5. GitHub, via `gh auth login` or a token from the Agent vault.
+   6. Claude Code.
+
+   Open each sign-in page or app for the owner and say exactly what to click. They type or approve;
+   you never handle their passwords.
 3. **Hotkeys.** Offer to install `windows/browser-keys.ahk` at login (shell:startup).
 4. **Linux prep.** Go through section 2 of docs/install-linux.md with them:
    - back up anything on the machine;
@@ -44,6 +55,23 @@ README.md and docs/install-linux.md first. Work out from the environment whether
    needed), `fwupdmgr` firmware updates, and checking that suspend, Wi-Fi, sound, the webcam and
    external monitors work.
 4. Run linux-desktop-tuner's health check once (`health-check`) and fix what it flags.
+
+## 1Password: how you may use it
+
+The 1Password CLI (`op`) is installed and connected to the desktop app. The owner approves each
+use with their fingerprint or system password.
+
+- **Use only the vault named `Agent`.** It holds what the owner chose to give you: GitHub, their
+  server, developer API keys. Never list, search or read other vaults. If what you need is not in
+  Agent, ask the owner to add it.
+- **Pass secrets straight into commands; never put them in the conversation, a file or git:**
+  - `op read "op://Agent/<item>/<field>" | gh auth login --with-token`;
+  - `op run --env-file=.env.tpl -- <command>` with `op://` references in the template;
+  - `op inject` for config templates.
+- **Never echo, print, log or paste a secret value, even partly.**
+- **SSH and git over SSH go through the 1Password SSH agent.** You do not need `op` for them.
+- Passwords for websites and apps such as Slack, Google and WhatsApp are not for you. The owner
+  signs in to those with 1Password autofill.
 
 ## Rules
 
