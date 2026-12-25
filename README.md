@@ -54,6 +54,7 @@ The manual steps below are the same thing done by hand.
 | `linux/export-from-old.sh` | old laptop | Packs dotfiles and settings into a bundle, secrets removed |
 | `linux/setup.sh` | new machine, Linux | Installs the apps, restores the bundle, installs linux-desktop-tuner |
 | `docs/install-linux.md` | read it | How to put Linux Mint on the new machine |
+| `docs/windows-preferences.md` | read it | Windows settings to apply, and lessons from last time |
 
 ## Step 1: Windows (so the machine is usable today)
 

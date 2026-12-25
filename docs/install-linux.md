@@ -51,7 +51,9 @@ Do these in order. Each one prevents a known way of getting locked out.
      `account.microsoft.com/devices/recoverykey`. Write it down or store it in 1Password. Changing
      BIOS settings can make Windows ask for it.
    - Replacing Windows: nothing more to do. The drive is erased.
-   - Dual boot: **turn encryption off** and wait for decryption to finish (it can take an hour),
+   - Dual boot, keeping it on: this has worked for shrinking Windows from inside Windows. Expect the
+     installer's "alongside" option to be missing, and keep the recovery key at hand.
+   - Dual boot, the usual advice: **turn encryption off** and wait for decryption to finish (it can take an hour),
      then shrink Windows, install Linux, and turn it back on later if you want. Suspending is not
      enough when partitions change.
 6. **Turn off Fast Startup** (dual boot only): Control Panel > Power Options > "Choose what the power

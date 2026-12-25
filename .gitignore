@@ -5,3 +5,5 @@ bundle/
 *.tar.gz
 .env
 .env.*
+# private progress page for one machine
+docs/setup-status.md

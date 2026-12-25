@@ -13,7 +13,7 @@
 param(
   [switch]$Status, [switch]$FastStartupOff, [switch]$BitLockerOff, [int]$Shrink = 0,
   [switch]$Download, [switch]$ListUsb, [int]$WriteUsb = -1, [switch]$BootUsb, [switch]$Yes,
-  [string]$MintVersion = "22.3", [string]$Edition = "cinnamon",
+  [string]$MintVersion = "27", [string]$Edition = "cinnamon",
   [string]$Mirror = "https://mirrors.edge.kernel.org/linuxmint/stable"
 )
 $ErrorActionPreference = "Stop"

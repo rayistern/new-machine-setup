@@ -2,7 +2,8 @@
 
 This repo is a kit for moving the owner's setup from their old Linux Mint laptop to this machine.
 The owner wants **you** to do the work and to explain each step in plain language as you go. Read
-README.md and docs/install-linux.md first. Work out from the environment whether you are on Windows
+README.md and docs/install-linux.md first. If docs/setup-status.md exists, read that too: it is the
+owner's private progress page (never committed), and it wins over the steps below. Keep it up to date. Work out from the environment whether you are on Windows
 (PowerShell or Git Bash) or on the new Linux install, then follow that phase.
 
 ## Phase A: on Windows
@@ -26,9 +27,10 @@ README.md and docs/install-linux.md first. Work out from the environment whether
 
    Open each sign-in page or app for the owner and say exactly what to click (usually just
    1Password's autofill). Do any that have a command-line route yourself.
-3. **Hotkeys.** Offer to install `windows/browser-keys.ahk` at login (shell:startup).
+3. **Hotkeys and preferences.** Offer to install `windows/browser-keys.ahk` at login (shell:startup).
+   Then follow docs/windows-preferences.md: the owner's settings, startup apps, and what to skip.
 4. **Linux install: do it yourself with `windows/prepare-linux.ps1`** (Administrator terminal). The
-   default plan is dual boot: Windows keeps about 150 GB and Linux Mint Cinnamon gets the rest. The
+   default plan is dual boot: Windows keeps 500 GB and Linux Mint Cinnamon gets the rest. The
    old laptop gave Linux only 150 GB and was always out of space.
    1. Run `-Status`. Fix storage mode first if it warns about RST/VMD (docs/install-linux.md,
       section 3).
@@ -37,9 +39,10 @@ README.md and docs/install-linux.md first. Work out from the environment whether
    3. `-FastStartupOff`.
    4. BitLocker:
       - have the owner save the recovery key in 1Password (account.microsoft.com/devices/recoverykey);
-      - with their yes, run `-BitLockerOff -Yes`;
-      - wait until `-Status` shows FullyDecrypted.
-   5. With their yes, run `-Shrink 150 -Yes`. If Windows can't shrink that far, try
+      - ask whether to keep it on. Windows can shrink C: with it on (`Resize-Partition`; the kit's `-Shrink`
+        refuses), but the installer may then need the manual option and Windows may ask for the key once;
+      - to turn it off, with their yes, run `-BitLockerOff -Yes` and wait for FullyDecrypted.
+   5. With their yes, run `-Shrink 500 -Yes`. If Windows can't shrink that far, try
       `powercfg /h off`, then reboot and retry.
    6. Run `-Download`. It verifies the SHA256 itself.
    7. Have them plug in a USB stick of 8 GB or more and run `-ListUsb`.
@@ -56,7 +59,8 @@ README.md and docs/install-linux.md first. Work out from the environment whether
    - Language and keyboard: English (US). Tick "Install multimedia codecs".
    - Installation type: **"Install Linux Mint alongside Windows Boot Manager"**. It uses the freed
      space; check that it shows about the size you expect. If that option is missing, use "Something
-     else" as described in docs/install-linux.md section 4.
+     else" as described in docs/install-linux.md section 4. With BitLocker on it may well be missing.
+     Use only the free space, and never format the EFI partition.
    - Time zone, name, password. Pick a password they will remember; Linux asks for it for admin
      tasks.
    - When it finishes: "Restart Now", remove the stick, and choose Linux Mint in the boot menu.
@@ -77,7 +81,8 @@ README.md and docs/install-linux.md first. Work out from the environment whether
 3. Do section 5 of docs/install-linux.md: drivers (Driver Manager; NVIDIA plus the MOK enrolment if
    needed), `fwupdmgr` firmware updates, and checking that suspend, Wi-Fi, sound, the webcam and
    external monitors work.
-4. Run linux-desktop-tuner's health check once (`health-check`) and fix what it flags.
+4. Apply the wishes at the end of docs/windows-preferences.md (startup apps, F keys, lid, web apps).
+5. Run linux-desktop-tuner's health check once (`health-check`) and fix what it flags.
 
 ## 1Password: how you may use it
 
